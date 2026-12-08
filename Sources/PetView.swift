@@ -4,7 +4,7 @@ enum Expression {
     case normal, happy, surprised, sleeping, eating
 }
 
-/// 민들을 그리는 뷰. 상태값만 받아서 그리고, 움직임 판단은 Pet이 한다.
+/// 땅콩을 그리는 뷰. 상태값만 받아서 그리고, 움직임 판단은 Pet이 한다.
 final class PetView: NSView {
     weak var pet: Pet?
 
@@ -337,7 +337,7 @@ final class PetView: NSView {
         } else if event.clickCount >= 2 {
             pet?.showLove()
         } else {
-            // 바로 뛰면 더블클릭의 두 번째 클릭이 민들을 놓치므로,
+            // 바로 뛰면 더블클릭의 두 번째 클릭이 땅콩을 놓치므로,
             // 먼저 움찔하고 더블클릭 판정 시간이 지난 뒤에 점프한다
             pet?.crouch()
             let item = DispatchWorkItem { [weak self] in

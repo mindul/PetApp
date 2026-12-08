@@ -3,13 +3,13 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>민들</string>
+    <string>땅콩</string>
     <key>CFBundleDisplayName</key>
-    <string>민들</string>
+    <string>땅콩</string>
     <key>CFBundleIdentifier</key>
-    <string>local.petapp.mindeul</string>
+    <string>local.petapp.ttangkong</string>
     <key>CFBundleExecutable</key>
-    <string>Mindeul</string>
+    <string>Ttangkong</string>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>
@@ -21,9 +21,9 @@
     <key>LSUIElement</key>
     <true/>
     <key>NSCalendarsFullAccessUsageDescription</key>
-    <string>민들이 부팅 후 처음 실행될 때 오늘 일정을 알려주기 위해 캘린더를 읽습니다.</string>
+    <string>땅콩이 부팅 후 처음 실행될 때 오늘 일정을 알려주기 위해 캘린더를 읽습니다.</string>
     <key>NSCalendarsUsageDescription</key>
-    <string>민들이 부팅 후 처음 실행될 때 오늘 일정을 알려주기 위해 캘린더를 읽습니다.</string>
+    <string>땅콩이 부팅 후 처음 실행될 때 오늘 일정을 알려주기 위해 캘린더를 읽습니다.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
 </dict>

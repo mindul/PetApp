@@ -1,12 +1,12 @@
 import AppKit
 
-/// 민들 머리 위에 떠서 민들을 따라다니는 말풍선.
-/// 내용이 민들 창보다 크므로 별도의 투명 패널로 띄우고, 매 프레임 민들 창 위치에 맞춘다.
+/// 땅콩 머리 위에 떠서 땅콩을 따라다니는 말풍선.
+/// 내용이 땅콩 창보다 크므로 별도의 투명 패널로 띄우고, 매 프레임 땅콩 창 위치에 맞춘다.
 @MainActor
 final class SpeechBubble: NSObject {
     static let tailHeight: CGFloat = 12
     static let padding: CGFloat = 14
-    /// 민들 창 바닥에서 머리 꼭대기까지 (PetView: 바닥 6 + 몸 42 + 여유)
+    /// 땅콩 창 바닥에서 머리 꼭대기까지 (PetView: 바닥 6 + 몸 42 + 여유)
     private static let headOffset: CGFloat = 54
 
     private let panel: NSPanel
@@ -69,7 +69,7 @@ final class SpeechBubble: NSObject {
         onClose?()
     }
 
-    /// 민들 머리 위로 위치를 맞추고, 화면 밖으로 나가면 풍선만 안쪽으로 밀어 꼬리는 계속 민들을 가리키게 한다.
+    /// 땅콩 머리 위로 위치를 맞추고, 화면 밖으로 나가면 풍선만 안쪽으로 밀어 꼬리는 계속 땅콩을 가리키게 한다.
     @objc private func follow() {
         guard let anchor else { close(); return }
         let pet = anchor.frame
