@@ -3,6 +3,8 @@
 macOS 화면 아래(Dock 위)를 돌아다니는 작은 데스크톱 펫입니다.
 Dock 아이콘 없이 메뉴 막대에만 상주하며, 외부 라이브러리 없이 AppKit만으로 만들었습니다.
 
+<img width="87" height="97" alt="image" src="https://github.com/user-attachments/assets/1dc47629-bb60-4880-b010-408d83925d5f" />
+
 ## 주요 기능
 
 - **자유롭게 돌아다니기** — 걷다가, 쉬다가, 잠들기도 하고 눈을 깜빡이며 주변을 둘러봅니다. 마우스가 가까이 오면 커서를 바라봅니다.
