@@ -118,24 +118,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         ws.open([url], withApplicationAt: chrome, configuration: config)
     }
 
-    /// 주식검색 창 아이콘: 빨간 둥근 사각형 위에 흰색 상승 차트
+    /// 주식검색 창 아이콘: 활짝 웃는 왕감자 (캐릭터와 같은 그림 코드를 사용)
     private static func stockIcon() -> NSImage {
-        let size = NSSize(width: 128, height: 128)
-        return NSImage(size: size, flipped: false) { rect in
-            let bg = NSBezierPath(roundedRect: rect.insetBy(dx: 8, dy: 8), xRadius: 26, yRadius: 26)
-            NSGradient(starting: NSColor(srgbRed: 1, green: 0.38, blue: 0.35, alpha: 1),
-                       ending: NSColor(srgbRed: 0.86, green: 0.13, blue: 0.2, alpha: 1))?
-                .draw(in: bg, angle: -90)
-
-            let config = NSImage.SymbolConfiguration(pointSize: 56, weight: .semibold)
-                .applying(.init(paletteColors: [.white]))
-            if let chart = NSImage(systemSymbolName: "chart.line.uptrend.xyaxis",
-                                   accessibilityDescription: "주식")?
-                .withSymbolConfiguration(config) {
-                let s = chart.size
-                chart.draw(in: NSRect(x: rect.midX - s.width / 2, y: rect.midY - s.height / 2,
-                                      width: s.width, height: s.height))
-            }
+        NSImage(size: NSSize(width: 128, height: 128), flipped: false) { rect in
+            let view = PetView(frame: NSRect(x: 0, y: 0, width: Pet.width, height: Pet.height))
+            view.expression = .happy
+            // 위쪽 하트용 여백을 빼고 몸·새싹이 있는 아래 68×68 영역만 아이콘에 꽉 차게 그린다
+            guard let ctx = NSGraphicsContext.current?.cgContext else { return false }
+            let scale = rect.width / 68
+            ctx.scaleBy(x: scale, y: scale)
+            ctx.translateBy(x: (68 - Pet.width) / 2, y: 3)
+            view.draw(view.bounds)
             return true
         }
     }
