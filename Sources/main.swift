@@ -54,6 +54,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func makeMenu() -> NSMenu {
         let menu = NSMenu()
         menu.delegate = self
+        menu.addItem(withTitle: "주식검색", action: #selector(searchStock), keyEquivalent: "").target = self
+        menu.addItem(.separator())
         menu.addItem(withTitle: feedTitle, action: #selector(feedPet), keyEquivalent: "").target = self
         menu.addItem(withTitle: "오늘 일정 보기", action: #selector(showSchedule), keyEquivalent: "").target = self
         menu.addItem(withTitle: "땅콩 부르기", action: #selector(callPet), keyEquivalent: "").target = self
@@ -77,6 +79,43 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     @objc private func showSchedule() { schedule.show() }
     @objc private func togglePause() { pet.paused.toggle() }
     @objc private func toggleLoginItem() { LoginItem.set(!LoginItem.isEnabled) }
+
+    /// 종목명을 입력받아 네이버 증권 검색 결과를 크롬 새 탭으로 연다.
+    @objc private func searchStock() {
+        NSApp.activate(ignoringOtherApps: true)   // 메뉴 막대 전용 앱이라 입력창에 포커스를 주려면 필요
+
+        let alert = NSAlert()
+        alert.messageText = "주식검색"
+        alert.informativeText = "검색할 종목명을 입력하세요."
+        alert.addButton(withTitle: "검색")
+        alert.addButton(withTitle: "취소")
+        let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 240, height: 24))
+        field.placeholderString = "예: 삼성전자"
+        alert.accessoryView = field
+        alert.window.initialFirstResponder = field
+
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        let query = field.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return }
+
+        // 한글은 alphanumerics 에 포함되므로 ASCII 만 허용해 직접 지정한다
+        let allowed = CharacterSet(charactersIn:
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~")
+        guard let encoded = query.addingPercentEncoding(withAllowedCharacters: allowed),
+              let url = URL(string: "https://m.stock.naver.com/search?q=\(encoded)") else { return }
+        openInChrome(url)
+    }
+
+    private func openInChrome(_ url: URL) {
+        let ws = NSWorkspace.shared
+        guard let chrome = ws.urlForApplication(withBundleIdentifier: "com.google.Chrome") else {
+            ws.open(url)   // 크롬이 없으면 기본 브라우저로
+            return
+        }
+        let config = NSWorkspace.OpenConfiguration()
+        config.activates = true
+        ws.open([url], withApplicationAt: chrome, configuration: config)
+    }
 
     /// 메뉴 막대에 들어갈 작은 땅콩 아이콘
     private static func menuBarIcon() -> NSImage {

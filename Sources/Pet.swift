@@ -43,6 +43,7 @@ final class Pet: NSObject {
     private var mouseNear = false
     private var gaze = CGPoint.zero
     private var gazeTarget = CGPoint.zero
+    private var hovering = false        // 마우스가 몸 위에 올라와 있으면 가만히 있는다
 
     // 착지할 때 출렁이는 효과
     private var wobbleAmp: CGFloat = 0
@@ -284,6 +285,7 @@ final class Pet: NSObject {
 
         switch activity {
         case .walking:
+            if hovering && foodTarget == nil { enterIdle(); break }
             if let target = foodTarget {
                 // 음식을 향해 신나게 종종걸음
                 let dx = target.x - x
@@ -309,7 +311,7 @@ final class Pet: NSObject {
             if eatElapsed >= Self.eatDuration { finishEating(food) }
 
         case .idle:
-            stateTimeLeft -= dt
+            if !hovering { stateTimeLeft -= dt }
             nextLook -= dt
             if nextLook <= 0 && !mouseNear {
                 lookTarget = CGFloat.random(in: -1...1)
@@ -373,6 +375,10 @@ final class Pet: NSObject {
         let dx = mouse.x - f.midX
         let dy = mouse.y - (f.minY + 30)          // 대략 눈 높이
         let dist = hypot(dx, dy)
+
+        // 몸통(창 아래쪽, 하트가 뜨는 위 여백 제외) 위에 마우스가 있는지
+        let body = NSRect(x: f.minX + 8, y: f.minY, width: f.width - 16, height: 64)
+        hovering = body.contains(mouse)
 
         mouseNear = activity != .sleeping && activity != .eating && dist < Self.gazeRadius
         guard mouseNear else { gazeTarget = .zero; return }
