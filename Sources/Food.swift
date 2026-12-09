@@ -21,7 +21,7 @@ final class Food {
         didSet { view.bites = bites; view.needsDisplay = true }
     }
 
-    /// 땅콩이 어느 쪽에서 먹는지 (-1 왼쪽, 1 오른쪽). 베어 문 자국이 그쪽에 생긴다.
+    /// 왕감자가 어느 쪽에서 먹는지 (-1 왼쪽, 1 오른쪽). 베어 문 자국이 그쪽에 생긴다.
     var eaterSide: CGFloat = 1 {
         didSet { view.eaterSide = eaterSide }
     }

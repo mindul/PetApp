@@ -1,13 +1,13 @@
 import AppKit
 import EventKit
 
-/// 맥이 부팅된 뒤 땅콩이 처음 실행될 때 캘린더의 오늘 일정을 팝업으로 알려준다.
+/// 맥이 부팅된 뒤 왕감자가 처음 실행될 때 캘린더의 오늘 일정을 팝업으로 알려준다.
 @MainActor
 final class TodaySchedule {
     private let store = EKEventStore()
     private let pet: Pet
     private var bubble: SpeechBubble?
-    private var pausedPet = false        // 말풍선 때문에 땅콩을 멈춰 세웠는지
+    private var pausedPet = false        // 말풍선 때문에 왕감자를 멈춰 세웠는지
     private static let bootKey = "lastAnnouncedBootTime"
 
     init(pet: Pet) { self.pet = pet }
@@ -31,7 +31,7 @@ final class TodaySchedule {
         // 시계 보정으로 boottime 이 몇 초 흔들릴 수 있어 여유를 둔다
         guard abs(boot - last) > 30 else { return }
         defaults.set(boot, forKey: Self.bootKey)
-        // 땅콩이 떨어져 내려와 자리 잡은 뒤에 말하게 한다
+        // 왕감자가 떨어져 내려와 자리 잡은 뒤에 말하게 한다
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
             MainActor.assumeIsolated { self?.show() }
         }
@@ -95,7 +95,7 @@ final class TodaySchedule {
         stack.addArrangedSubview(header)
 
         if denied {
-            stack.addArrangedSubview(label("캘린더를 볼 수 없어요 🥲\n설정에서 땅콩의 캘린더 접근을 허용해 주세요.",
+            stack.addArrangedSubview(label("캘린더를 볼 수 없어요 🥲\n설정에서 왕감자의 캘린더 접근을 허용해 주세요.",
                                            color: Self.soft))
         } else if events.isEmpty {
             stack.addArrangedSubview(label("오늘은 일정이 없어요. 느긋하게 놀아요! ☀️", color: Self.soft))
@@ -114,7 +114,7 @@ final class TodaySchedule {
         if let last = stack.arrangedSubviews.last { stack.setCustomSpacing(10, after: last) }
         stack.addArrangedSubview(buttons)
 
-        // 읽는 동안 땅콩이 걸어가지 않도록 잠깐 세워 둔다
+        // 읽는 동안 왕감자가 걸어가지 않도록 잠깐 세워 둔다
         if !pet.paused { pet.paused = true; pausedPet = true }
 
         let b = SpeechBubble(content: stack, anchor: pet.window)

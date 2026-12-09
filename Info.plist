@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
     <key>CFBundleName</key>
-    <string>땅콩</string>
+    <string>왕감자</string>
     <key>CFBundleDisplayName</key>
-    <string>땅콩</string>
+    <string>왕감자</string>
     <key>CFBundleIdentifier</key>
     <string>local.petapp.ttangkong</string>
     <key>CFBundleExecutable</key>
@@ -21,9 +21,9 @@
     <key>LSUIElement</key>
     <true/>
     <key>NSCalendarsFullAccessUsageDescription</key>
-    <string>땅콩이 부팅 후 처음 실행될 때 오늘 일정을 알려주기 위해 캘린더를 읽습니다.</string>
+    <string>왕감자가 부팅 후 처음 실행될 때 오늘 일정을 알려주기 위해 캘린더를 읽습니다.</string>
     <key>NSCalendarsUsageDescription</key>
-    <string>땅콩이 부팅 후 처음 실행될 때 오늘 일정을 알려주기 위해 캘린더를 읽습니다.</string>
+    <string>왕감자가 부팅 후 처음 실행될 때 오늘 일정을 알려주기 위해 캘린더를 읽습니다.</string>
     <key>NSHighResolutionCapable</key>
     <true/>
 </dict>

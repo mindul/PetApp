@@ -4,7 +4,7 @@ enum Expression {
     case normal, happy, surprised, sleeping, eating
 }
 
-/// 땅콩을 그리는 뷰. 상태값만 받아서 그리고, 움직임 판단은 Pet이 한다.
+/// 왕감자를 그리는 뷰. 상태값만 받아서 그리고, 움직임 판단은 Pet이 한다.
 final class PetView: NSView {
     weak var pet: Pet?
 
@@ -29,10 +29,13 @@ final class PetView: NSView {
                 alpha: a)
     }
 
-    private let bodyLight = rgb(0xFFB25C)
-    private let bodyDark = rgb(0xFF7A1F)
-    private let outline = rgb(0xD95A12)
-    private let footColor = rgb(0xE8661A)
+    // 감자 색: 밝은 황토 → 갈색
+    private let bodyLight = rgb(0xEBCB94)
+    private let bodyDark = rgb(0xC39257)
+    private let outline = rgb(0x8C6235)
+    private let footColor = rgb(0xA8773F)
+    private let spotColor = rgb(0x8C6235, 0.55)   // 감자 눈(움푹한 점)
+    private let sproutColor = rgb(0x7DB24A)
     private let ink = rgb(0x3B2216)
     private let cheek = rgb(0xFF5E7A, 0.4)
 
@@ -155,32 +158,73 @@ final class PetView: NSView {
         }
     }
 
+    /// 울퉁불퉁한 감자 몸통. 타원 반지름을 몇 개의 사인파로 흔들어 매끈한 곡선으로 잇는다.
     private func drawBody(cx: CGFloat, base b: CGFloat, w: CGFloat, h: CGFloat) {
+        let cy = b + h / 2
+        let rx = w / 2 * 1.06, ry = h / 2
+        let n = 18
+        let pts: [NSPoint] = (0..<n).map { i in
+            let a = CGFloat(i) / CGFloat(n) * 2 * .pi
+            let r = 1 + 0.045 * sin(3 * a + 0.6) + 0.03 * sin(5 * a + 1.9)
+            return NSPoint(x: cx + cos(a) * rx * r, y: cy + sin(a) * ry * r)
+        }
         let p = NSBezierPath()
-        p.move(to: NSPoint(x: cx, y: b))
-        p.curve(to: NSPoint(x: cx + w / 2, y: b + h * 0.4),
-                controlPoint1: NSPoint(x: cx + w * 0.42, y: b),
-                controlPoint2: NSPoint(x: cx + w / 2, y: b + h * 0.12))
-        p.curve(to: NSPoint(x: cx, y: b + h),
-                controlPoint1: NSPoint(x: cx + w / 2, y: b + h * 0.8),
-                controlPoint2: NSPoint(x: cx + w * 0.3, y: b + h))
-        p.curve(to: NSPoint(x: cx - w / 2, y: b + h * 0.4),
-                controlPoint1: NSPoint(x: cx - w * 0.3, y: b + h),
-                controlPoint2: NSPoint(x: cx - w / 2, y: b + h * 0.8))
-        p.curve(to: NSPoint(x: cx, y: b),
-                controlPoint1: NSPoint(x: cx - w / 2, y: b + h * 0.12),
-                controlPoint2: NSPoint(x: cx - w * 0.42, y: b))
+        p.move(to: pts[0])
+        for i in 0..<n {   // Catmull-Rom → 베지어
+            let p0 = pts[(i + n - 1) % n], p1 = pts[i]
+            let p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n]
+            p.curve(to: p2,
+                    controlPoint1: NSPoint(x: p1.x + (p2.x - p0.x) / 6, y: p1.y + (p2.y - p0.y) / 6),
+                    controlPoint2: NSPoint(x: p2.x - (p3.x - p1.x) / 6, y: p2.y - (p3.y - p1.y) / 6))
+        }
         p.close()
+
+        drawSprout(cx: cx, top: b + h - 1)
 
         NSGradient(starting: bodyDark, ending: bodyLight)?.draw(in: p, angle: 90)
         outline.setStroke()
         p.lineWidth = 1.5
         p.stroke()
 
+        // 감자 눈: 얼굴을 피해 가장자리 쪽에 작은 점들 (바라보는 방향에 따라 좌우 반전)
+        spotColor.setFill()
+        for (fx, fy, r) in [(-0.33, 0.2, 1.6), (0.3, 0.16, 1.3), (0.34, 0.76, 1.5),
+                            (-0.12, 0.88, 1.2), (-0.4, 0.62, 1.1)] as [(CGFloat, CGFloat, CGFloat)] {
+            let sx = cx + fx * w * facing, sy = b + fy * h
+            NSBezierPath(ovalIn: NSRect(x: sx - r, y: sy - r * 0.8, width: r * 2, height: r * 1.6)).fill()
+        }
+
         // 윤기
-        NSColor(white: 1, alpha: 0.45).setFill()
+        NSColor(white: 1, alpha: 0.35).setFill()
         NSBezierPath(ovalIn: NSRect(x: cx - w * 0.3, y: b + h * 0.66,
                                     width: w * 0.17, height: h * 0.12)).fill()
+    }
+
+    /// 머리 위 작은 새싹 (살랑살랑 흔들림)
+    private func drawSprout(cx: CGFloat, top: CGFloat) {
+        let sway = sin(time * 2.2) * 1.5
+        let base = NSPoint(x: cx + 3 * facing, y: top)
+        let tip = NSPoint(x: base.x + sway, y: top + 8)
+        let stem = NSBezierPath()
+        stem.move(to: base)
+        stem.curve(to: tip, controlPoint1: NSPoint(x: base.x, y: top + 4),
+                   controlPoint2: NSPoint(x: tip.x - 1, y: top + 6))
+        sproutColor.setStroke()
+        stem.lineWidth = 1.8
+        stem.lineCapStyle = .round
+        stem.stroke()
+        sproutColor.setFill()
+        for side in [-1.0, 1.0] as [CGFloat] {
+            let leaf = NSBezierPath()
+            leaf.move(to: tip)
+            leaf.curve(to: NSPoint(x: tip.x + side * 7, y: tip.y + 3),
+                       controlPoint1: NSPoint(x: tip.x + side * 2, y: tip.y + 4),
+                       controlPoint2: NSPoint(x: tip.x + side * 5, y: tip.y + 5))
+            leaf.curve(to: tip,
+                       controlPoint1: NSPoint(x: tip.x + side * 5, y: tip.y),
+                       controlPoint2: NSPoint(x: tip.x + side * 2, y: tip.y - 1))
+            leaf.fill()
+        }
     }
 
     private func drawFace(cx: CGFloat, base b: CGFloat, w: CGFloat, h: CGFloat) {
@@ -337,7 +381,7 @@ final class PetView: NSView {
         } else if event.clickCount >= 2 {
             pet?.showLove()
         } else {
-            // 바로 뛰면 더블클릭의 두 번째 클릭이 땅콩을 놓치므로,
+            // 바로 뛰면 더블클릭의 두 번째 클릭이 왕감자를 놓치므로,
             // 먼저 움찔하고 더블클릭 판정 시간이 지난 뒤에 점프한다
             pet?.crouch()
             let item = DispatchWorkItem { [weak self] in

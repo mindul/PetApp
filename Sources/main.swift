@@ -21,7 +21,7 @@ enum LoginItem {
             if on { try SMAppService.mainApp.register() }
             else { try SMAppService.mainApp.unregister() }
         } catch {
-            NSLog("땅콩: 로그인 항목 %@ 실패: %@", on ? "등록" : "해제", error.localizedDescription)
+            NSLog("왕감자: 로그인 항목 %@ 실패: %@", on ? "등록" : "해제", error.localizedDescription)
         }
         // 시스템 설정에서 승인이 필요한 경우 해당 화면을 열어 준다
         if on && SMAppService.mainApp.status == .requiresApproval {
@@ -43,7 +43,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.button?.image = Self.menuBarIcon()
-        statusItem.button?.toolTip = "땅콩"
+        statusItem.button?.toolTip = "왕감자"
         statusItem.menu = makeMenu()
 
         pet.start()
@@ -58,7 +58,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menu.addItem(.separator())
         menu.addItem(withTitle: feedTitle, action: #selector(feedPet), keyEquivalent: "").target = self
         menu.addItem(withTitle: "오늘 일정 보기", action: #selector(showSchedule), keyEquivalent: "").target = self
-        menu.addItem(withTitle: "땅콩 부르기", action: #selector(callPet), keyEquivalent: "").target = self
+        menu.addItem(withTitle: "왕감자 부르기", action: #selector(callPet), keyEquivalent: "").target = self
         let pause = menu.addItem(withTitle: pet.paused ? "다시 걷게 하기" : "가만히 있게 하기",
                                  action: #selector(togglePause), keyEquivalent: "")
         pause.target = self
@@ -68,7 +68,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         login.target = self
         login.state = LoginItem.isEnabled ? .on : .off
         menu.addItem(.separator())
-        menu.addItem(withTitle: "땅콩 종료", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        menu.addItem(withTitle: "왕감자 종료", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         return menu
     }
 
@@ -140,10 +140,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
-    /// 메뉴 막대에 들어갈 작은 땅콩 아이콘
+    /// 메뉴 막대에 들어갈 작은 왕감자 아이콘
     private static func menuBarIcon() -> NSImage {
         let img = NSImage(size: NSSize(width: 18, height: 18), flipped: false) { _ in
-            NSColor(srgbRed: 1, green: 0.55, blue: 0.2, alpha: 1).setFill()
+            NSColor(srgbRed: 0.85, green: 0.68, blue: 0.43, alpha: 1).setFill()   // 감자 색
             NSBezierPath(ovalIn: NSRect(x: 1.5, y: 2, width: 15, height: 13)).fill()
             NSColor(srgbRed: 0.23, green: 0.13, blue: 0.09, alpha: 1).setFill()
             NSBezierPath(ovalIn: NSRect(x: 5.5, y: 7, width: 2.2, height: 3.2)).fill()

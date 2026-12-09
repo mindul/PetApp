@@ -1,7 +1,7 @@
 import AppKit
 import QuartzCore
 
-/// 땅콩의 두뇌: 걷기·쉬기·잠자기·점프·들려 있기 상태와 물리를 관리한다.
+/// 왕감자의 두뇌: 걷기·쉬기·잠자기·점프·들려 있기 상태와 물리를 관리한다.
 @MainActor
 final class Pet: NSObject {
     enum Activity { case walking, idle, sleeping, airborne, held, eating }
@@ -153,7 +153,7 @@ final class Pet: NSObject {
 
     // MARK: - 밥
 
-    /// 땅콩 근처에 음식을 하나 떨어뜨린다. 떨어지면 땅콩이 달려가서 먹는다.
+    /// 왕감자 근처에 음식을 하나 떨어뜨린다. 떨어지면 왕감자가 달려가서 먹는다.
     func feed() {
         let vf = screen(at: x).visibleFrame
         let lo = vf.minX + 30, hi = vf.maxX - 30
@@ -166,7 +166,7 @@ final class Pet: NSObject {
         let food = Food(x: fx, screen: screen(at: x))
         foods.append(food)
         food.window.orderFrontRegardless()
-        window.orderFrontRegardless()            // 땅콩이 음식보다 앞에 보이도록
+        window.orderFrontRegardless()            // 왕감자가 음식보다 앞에 보이도록
     }
 
     /// 쉬거나 자거나 그냥 걷는 중이면, 바닥에 떨어진 가장 가까운 음식으로 향한다.
